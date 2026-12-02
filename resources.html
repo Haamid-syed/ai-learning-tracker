@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0e6" />
+    <title>Resources · Field Notes</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=18" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("field-notes-theme");
+        if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+      } catch {}
+    </script>
+  </head>
+  <body data-page="resources">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+      <div class="workspace">
+        <header class="topbar" id="topbar"></header>
+        <main class="page" id="page">
+          <header class="page-head">
+            <div class="page-heading">
+              <p class="eyebrow">Library</p>
+              <h1>Resources</h1>
+              <p class="page-sub" id="resourceSub">—</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn ghost" href="roadmap.html">View roadmap</a>
+            </div>
+          </header>
+
+          <div class="library-toolbar">
+            <label class="search-field">
+              <span class="icon" data-icon="search"></span>
+              <input id="resourceSearch" type="search" placeholder="Search resources and topics…" autocomplete="off" />
+            </label>
+            <select class="select" id="resourceBlockFilter" aria-label="Filter by block"></select>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Library view" id="libraryTabs">
+            <button class="tab active" data-library-tab="resources" type="button" role="tab" aria-selected="true">
+              Resources <span class="tab-count" id="resourceCount">0</span>
+            </button>
+            <button class="tab" data-library-tab="topics" type="button" role="tab" aria-selected="false">
+              Topics <span class="tab-count" id="topicCount">0</span>
+            </button>
+          </div>
+
+          <div class="library-content" id="libraryContent"></div>
+        </main>
+      </div>
+    </div>
+
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="curriculum.js?v=4"></script>
+    <script src="app.js?v=13"></script>
+  </body>
+</html>

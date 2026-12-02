@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0e6" />
+    <title>Journal · Field Notes</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=18" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("field-notes-theme");
+        if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+      } catch {}
+    </script>
+  </head>
+  <body data-page="journal">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+      <div class="workspace">
+        <header class="topbar" id="topbar"></header>
+        <main class="page" id="page">
+          <header class="page-head">
+            <div class="page-heading">
+              <p class="eyebrow">Writing</p>
+              <h1>Journal</h1>
+              <p class="page-sub" id="journalSub">—</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn primary" data-open-modal="log" type="button">
+                <span class="icon" data-icon="plus"></span> New note
+              </button>
+            </div>
+          </header>
+
+          <div class="journal-layout">
+            <section class="journal-main" aria-label="Learning notes">
+              <div class="journal-toolbar">
+                <label class="search-field">
+                  <span class="icon" data-icon="search"></span>
+                  <input id="journalSearch" type="search" placeholder="Search notes…" autocomplete="off" />
+                </label>
+                <select class="select" id="journalBlockFilter" aria-label="Filter notes by block"></select>
+              </div>
+              <div class="note-list" id="noteList"></div>
+            </section>
+
+            <aside class="panel scratchpad" aria-labelledby="scratchTitle">
+              <div class="scratch-head">
+                <h2 class="panel-title" id="scratchTitle">Scratchpad</h2>
+                <p class="panel-sub">Drafts for later. Never published.</p>
+              </div>
+              <div class="tabs scratch-tabs" role="tablist" aria-label="Draft type">
+                <button class="tab active" data-post-type="learned" type="button" role="tab" aria-selected="true">Learned</button>
+                <button class="tab" data-post-type="built" type="button" role="tab" aria-selected="false">Built</button>
+                <button class="tab" data-post-type="broke" type="button" role="tab" aria-selected="false">Debugged</button>
+              </div>
+              <textarea id="postDraft" class="scratch-textarea" aria-label="Draft text"></textarea>
+              <div class="scratch-foot">
+                <span id="postCount">0 characters</span>
+                <button class="btn ghost small" id="copyDraft" type="button">Copy</button>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="curriculum.js?v=4"></script>
+    <script src="app.js?v=13"></script>
+  </body>
+</html>

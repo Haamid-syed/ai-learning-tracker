@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0e6" />
+    <title>Roadmap · Field Notes</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=18" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("field-notes-theme");
+        if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+      } catch {}
+    </script>
+  </head>
+  <body data-page="roadmap">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+      <div class="workspace">
+        <header class="topbar" id="topbar"></header>
+        <main class="page" id="page">
+          <header class="page-head">
+            <div class="page-heading">
+              <p class="eyebrow">Curriculum</p>
+              <h1>Roadmap</h1>
+              <p class="page-sub" id="roadmapSub">—</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn ghost" id="expandAll" type="button">Expand all</button>
+            </div>
+          </header>
+
+          <section class="roadmap-overview panel" aria-label="Overall progress">
+            <div class="roadmap-overview-copy">
+              <div>
+                <p class="eyebrow">Overall progress</p>
+                <p class="roadmap-summary" id="roadmapSummary">0 of 27 tasks complete</p>
+              </div>
+              <span class="roadmap-percent" id="roadmapPercent">0%</span>
+            </div>
+            <div class="progress progress-lg"><span id="roadmapBar"></span></div>
+            <p class="roadmap-next" id="roadmapNext">—</p>
+          </section>
+
+          <section class="block-map-section" aria-labelledby="blockMapTitle">
+            <div class="section-head compact">
+              <div>
+                <h2 class="section-title" id="blockMapTitle">The 70-day arc</h2>
+                <p class="section-sub">Nine blocks, one build each. Click a block to jump.</p>
+              </div>
+            </div>
+            <div class="block-map" id="blockMap"></div>
+          </section>
+
+          <div class="roadmap-toolbar">
+            <div class="segmented" id="roadmapFilters" role="group" aria-label="Filter blocks">
+              <button class="active" data-filter="all" type="button">All</button>
+              <button data-filter="current" type="button">Current</button>
+              <button data-filter="upcoming" type="button">Upcoming</button>
+              <button data-filter="progress" type="button">In progress</button>
+              <button data-filter="complete" type="button">Complete</button>
+            </div>
+            <p class="filter-count" id="roadmapFilterCount">9 blocks</p>
+          </div>
+
+          <div class="roadmap-list" id="roadmapList"></div>
+        </main>
+      </div>
+    </div>
+
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="curriculum.js?v=4"></script>
+    <script src="app.js?v=13"></script>
+  </body>
+</html>

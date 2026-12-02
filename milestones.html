@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0e6" />
+    <title>Milestones · Field Notes</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=18" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("field-notes-theme");
+        if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+      } catch {}
+    </script>
+  </head>
+  <body data-page="milestones">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+      <div class="workspace">
+        <header class="topbar" id="topbar"></header>
+        <main class="page" id="page">
+          <header class="page-head">
+            <div class="page-heading">
+              <p class="eyebrow">Checkpoints</p>
+              <h1>Milestones</h1>
+              <p class="page-sub" id="milestoneSub">—</p>
+            </div>
+            <div class="page-actions">
+              <span class="chip" id="milestoneProgressChip">0 of 4 done</span>
+            </div>
+          </header>
+
+          <section class="milestone-intro panel" aria-labelledby="artifactRuleTitle">
+            <div class="intro-mark" aria-hidden="true"><span class="icon" data-icon="archive"></span></div>
+            <div class="intro-copy">
+              <h2 class="panel-title" id="artifactRuleTitle">The artifact rule</h2>
+              <p>End every block with a repository, a short README, measured results, and what broke.</p>
+              <div class="progress"><span id="milestoneBar"></span></div>
+            </div>
+          </section>
+
+          <section class="milestone-section" aria-labelledby="checkpointsTitle">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title" id="checkpointsTitle">Sprint checkpoints</h2>
+                <p class="section-sub">Outreach and finish-line reminders, kept in one place.</p>
+              </div>
+              <span class="section-count" id="milestoneProgress">0 of 4</span>
+            </div>
+            <div class="milestone-list panel" id="artifactList"></div>
+          </section>
+
+          <section class="milestone-section" aria-labelledby="deliverablesTitle">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title" id="deliverablesTitle">Block deliverables</h2>
+                <p class="section-sub">Nine builds between here and the capstone.</p>
+              </div>
+              <span class="section-count">9 builds</span>
+            </div>
+            <div class="deliverable-list panel" id="deliverableList"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="curriculum.js?v=4"></script>
+    <script src="app.js?v=13"></script>
+  </body>
+</html>

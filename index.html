@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0e6" />
+    <title>Overview · Field Notes</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=18" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("field-notes-theme");
+        if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+      } catch {}
+    </script>
+  </head>
+  <body data-page="overview">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+      <div class="workspace">
+        <header class="topbar" id="topbar"></header>
+        <main class="page" id="page">
+          <header class="page-head">
+            <div class="page-heading">
+              <p class="eyebrow" id="overviewDate">—</p>
+              <h1>Overview</h1>
+              <p class="page-sub" id="overviewSub">—</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn ghost" id="overviewStart" data-open-start type="button">Set start date</button>
+              <button class="btn primary" data-open-modal="log" type="button">
+                <span class="icon" data-icon="plus"></span> Log session
+              </button>
+            </div>
+          </header>
+
+          <section class="focus-card" aria-labelledby="focusTitle">
+            <div class="focus-copy">
+              <div class="focus-top">
+                <span class="chip accent" id="focusBlock">Block 01</span>
+                <span class="chip" id="focusRange">Day 01–04</span>
+                <span class="focus-day" id="focusDay">Day 1 / 70</span>
+              </div>
+              <h2 class="focus-title" id="focusTitle">—</h2>
+              <p class="focus-deliverable" id="focusDeliverable">—</p>
+              <div class="focus-progress">
+                <div class="progress"><span id="focusBar"></span></div>
+                <span class="progress-label" id="focusPercent">0%</span>
+              </div>
+              <div class="next-task" id="nextTask"></div>
+            </div>
+            <div class="focus-side">
+              <div class="focus-ring-block">
+                <div class="ring" aria-hidden="true">
+                  <svg viewBox="0 0 84 84">
+                    <circle class="ring-track" cx="42" cy="42" r="35"></circle>
+                    <circle class="ring-progress" id="focusRing" cx="42" cy="42" r="35" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+                  </svg>
+                  <span id="focusRingLabel">0%</span>
+                </div>
+                <p class="ring-caption">tasks complete</p>
+              </div>
+              <div class="focus-links">
+                <a class="focus-link" href="roadmap.html" id="focusRoadmap">
+                  Open roadmap <span class="icon" data-icon="arrow-right"></span>
+                </a>
+                <button class="focus-link" data-open-start id="focusStart" type="button">
+                  Set a start date <span class="icon" data-icon="calendar"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel ruler-section" aria-labelledby="rulerTitle">
+            <div class="section-head compact">
+              <div>
+                <h2 class="section-title" id="rulerTitle">Sprint activity</h2>
+                <p class="section-sub" id="rulerHint">Set a start date to anchor the sprint.</p>
+              </div>
+              <div class="ruler-legend" aria-hidden="true">
+                <span><i class="lvl-0"></i>None</span>
+                <span><i class="lvl-1"></i>1–44</span>
+                <span><i class="lvl-2"></i>45–89</span>
+                <span><i class="lvl-3"></i>90+</span>
+              </div>
+            </div>
+            <div class="ruler-wrap">
+              <div class="ruler" id="sprintRuler" role="group" aria-label="Sprint activity"></div>
+              <div class="ruler-tip" id="rulerTip" hidden></div>
+            </div>
+            <div class="ruler-foot"><span>Day 01</span><span>70-day sprint</span><span>Day 70</span></div>
+          </section>
+
+          <section class="stat-row panel" id="overviewStats" aria-label="Sprint statistics"></section>
+
+          <div class="overview-grid">
+            <section class="panel chart-panel" aria-labelledby="chartTitle">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title" id="chartTitle">This week</h2>
+                  <p class="panel-sub" id="chartDays">0 days logged</p>
+                </div>
+                <p class="panel-value" id="chartTotal">0 min</p>
+              </div>
+              <div class="week-chart" id="weekChart"></div>
+            </section>
+
+            <section class="panel today-panel" aria-labelledby="todayTitle">
+              <div class="panel-head">
+                <h2 class="panel-title" id="todayTitle">Today</h2>
+                <span class="chip" id="todayStatus">No note</span>
+              </div>
+              <div class="today-note" id="todayNote"></div>
+              <div class="today-next" id="todayNext"></div>
+              <button class="panel-action" data-open-modal="log" type="button">
+                <span>Write today's note</span><span class="plus" aria-hidden="true">+</span>
+              </button>
+            </section>
+          </div>
+
+          <div class="overview-grid overview-grid-lower">
+            <section class="panel" aria-labelledby="recentTitle">
+              <div class="panel-head">
+                <h2 class="panel-title" id="recentTitle">Recent notes</h2>
+                <a class="panel-link" href="journal.html">Open journal</a>
+              </div>
+              <div class="recent-list" id="recentNotes"></div>
+            </section>
+
+            <section class="panel" aria-labelledby="reviewTitle">
+              <div class="panel-head">
+                <h2 class="panel-title" id="reviewTitle">Review</h2>
+                <a class="panel-link" href="review.html">Open review</a>
+              </div>
+              <div class="snapshot" id="reviewSnapshot"></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="curriculum.js?v=4"></script>
+    <script src="app.js?v=13"></script>
+  </body>
+</html>
